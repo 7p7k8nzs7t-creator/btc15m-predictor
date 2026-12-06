@@ -12,7 +12,7 @@ This does not promise profitable or reliable predictions. The model is not "accu
 
 **No evidence of a tradable edge, so use this for research only.** On 4,221 resolved KXBTC15M windows (2026-10-22 to 2026-12-06) with real historical Yes bid/ask, a chronological split (fit on the earliest ~70%, test on the latest ~30%, about two weeks, one-window embargo), the Kalshi market's own mid-price is a better probability than either model at every decision horizon from 60 s to 600 s before close. The spot-only model is significantly *worse* than the market (paired bootstrap CI above zero), and the spot-plus-market model is no better than the market alone. After Kalshi's taker fee and slippage, no value or fade strategy has net PnL per trade distinguishable from zero (every 95% interval contains zero), and net value-strategy PnL is positive in at most one walk-forward fold out of four at every horizon. The conservative verdict in `models/kalshi_backfill_report.json` is **not passed** at all four horizons.
 
-What is *not* yet tested: the live collector's richer features (Coinbase trade flow and book depth, Kalshi book imbalance) have no public history, so they need weeks of live-collected data before `btc15m-backtest` can speak to them (it needs 100+ training and 100+ held-out windows; at 96 windows a day, roughly two days of continuous collection just to clear the minimum, and much more for a trustworthy result). Until a verdict passes on live data, the dashboard stays at **DATA CAPTURE ONLY / MODEL NOT VALIDATED**. Nothing here is a promise of profit.
+What is *not* yet tested: the live collector's richer features (Coinbase trade flow and book depth, Kalshi book imbalance) have no public history, so they need weeks of live-collected data before `btc15m-backtest` can speak to them (it needs 100+ training and 100+ held-out windows, about 335 labeled windows at its default 70/30 split; at 96 windows a day that is roughly 3.5 days of continuous collection just to clear the minimum, and more for a trustworthy result). Until a verdict passes on live data, the dashboard stays at **DATA CAPTURE ONLY / MODEL NOT VALIDATED**. Nothing here is a promise of profit.
 
 ## The contract (verified 2026-12-06 against the live API)
 
@@ -96,10 +96,17 @@ A pre-registered attempt to find anything that beats the Kalshi mid: 6 candidate
 ## Live dashboard
 
 ```bash
-streamlit run app.py
+./start.sh --open      # starts the collector (under caffeinate) and the dashboard if they are not already running, then opens it
+./stop.sh              # stops both; collected data is kept
 ```
 
-It refreshes every five seconds. Before a validated model exists it shows only a zero-drift baseline and marks the page **DATA CAPTURE ONLY**. It displays prices, the Kalshi strike, quotes, estimated edge after costs and the probability. Candidates are enabled only when the saved backtest verdict passed under the dashboard's exact strategy, fee, slippage and filter settings, the sample and quote are under 10 s old, Coinbase is fresh, the rules text is the expected contract, and the time to close is within 10 s of the tested horizon. Whenever it abstains it lists the reasons (coinflip, wide spread, stale feed, low volatility, choppy, edge below minimum, and so on). The optional sizing figure is quarter Kelly capped by a small bankroll fraction. It never submits orders.
+Or run just the page with `streamlit run app.py`, then open <http://localhost:8501>. It refreshes every five seconds, follows Kalshi's open window by itself (or replays any captured window from the sidebar), and opens the database read-only, so it cannot change your data. It has three tabs:
+
+- **Live window.** Kalshi's Yes price (with its bid-ask band) next to the model probability, and the BTC settlement proxy against the strike, with hover tooltips and a table view of the data. A headline says what the page is doing. Before a validated model exists it shows only a zero-drift baseline and marks the page **DATA CAPTURE ONLY**; a saved model that has not passed the held-out verdict under the dashboard's exact strategy, fee, slippage and filter settings is marked **MODEL NOT VALIDATED**. Below that sits the abstention checklist (every gate with its current value and threshold, so all blockers show at once), how often each gate blocked samples in this window, and the Yes/No quotes.
+- **Collector & data.** Whether the collector is writing (newest-sample age), samples and windows stored, labels pending, sampling coverage and the longest gap in the current window, Coinbase freshness and feed gaps, a progress bar toward the roughly 335 labeled windows a live-data verdict needs, and a table of recent windows with their results.
+- **Evidence.** The saved 45-day history and pre-registered search: Brier scores against the Kalshi mid, intervals for the model-minus-market difference and for net PnL per trade, and the verdict by horizon. It says plainly that no edge has been found.
+
+A candidate (UP or DOWN) can appear only when all of these hold: the saved backtest verdict passed under the current settings, the sample and Kalshi quote are under 10 s old, the Coinbase feed was fresh when the sample was taken and has no trade-ID gap, the market rules text is the expected BRTI 60-second contract, every skip gate clears, and the time to close is within 10 s of the tested horizon. Otherwise it abstains and says why. The optional sizing figure is quarter Kelly capped by a small bankroll fraction. It never submits orders and uses no Kalshi credentials.
 
 ## Limitations
 
