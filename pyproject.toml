@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "btc15m-predictor"
+version = "0.2.0"
+description = "Read-only research and live signal tools for Kalshi KXBTC15M (BTC 15-minute) markets"
+requires-python = ">=3.10"
+dependencies = [
+  "numpy",
+  "pandas",
+  "scikit-learn",
+  "joblib",
+  "websockets",
+  "streamlit>=1.37",
+]
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[project.scripts]
+btc15m-collect = "btc15m.collector:main"
+btc15m-label = "btc15m.label:main"
+btc15m-backtest = "btc15m.backtest:main"
+btc15m-backfill = "btc15m.backfill:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]

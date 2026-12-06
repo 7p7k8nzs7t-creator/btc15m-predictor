@@ -1,0 +1,299 @@
+{
+  "protocol": "Pre-registered search for an edge over Kalshi's own price, on cached public history.\n\nProtocol (fixed before looking at results; do not change it after seeing the holdout):\n  * Windows are ordered by time and split train 55% | embargo | validation 15% | embargo | holdout 30%.\n  * Every model/feature/threshold choice is made on validation only.\n  * The holdout is scored exactly once per horizon, for the single configuration validation picked.\n  * Multiplicity: 3 horizons x 6 candidate models x 3 edge thresholds were examined. Holdout intervals\n    are therefore reported at a Bonferroni-adjusted level (alpha = 0.05 / 3 horizons) on top of the\n    selection already done on validation, and \"edge\" is only claimed if the model beats the market mid\n    on Brier AND net PnL per trade is positive with that interval.\n",
+  "horizons": {
+    "120": {
+      "windows": 3811,
+      "train": 2096,
+      "validation": 570,
+      "holdout": 1143,
+      "validation_period": [
+        "2026-11-16T00:45:00+00:00",
+        "2026-11-22T22:45:00+00:00"
+      ],
+      "holdout_period": [
+        "2026-11-22T23:15:00+00:00",
+        "2026-12-05T23:45:00+00:00"
+      ],
+      "validation_market_brier": 0.07388601578947368,
+      "validation_models": {
+        "M0_logit_spot+mkt": {
+          "brier": 0.07500893939269168,
+          "minus_market": 0.0011229236032180012
+        },
+        "M1_logit_ext_C0.05": {
+          "brier": 0.07558838303478968,
+          "minus_market": 0.001702367245316
+        },
+        "M2_logit_ext_C0.25": {
+          "brier": 0.07458157662025071,
+          "minus_market": 0.0006955608307770283
+        },
+        "M3_logit_mkt_only_momentum": {
+          "brier": 0.07466259772344847,
+          "minus_market": 0.0007765819339747848
+        },
+        "M4_hgb_all": {
+          "brier": 0.08185308860173418,
+          "minus_market": 0.0079670728122605
+        },
+        "M5_hgb_spot+mkt": {
+          "brier": 0.08143223342057063,
+          "minus_market": 0.007546217631096946
+        }
+      },
+      "selected": {
+        "model": "M2_logit_ext_C0.25",
+        "min_edge": 0.03,
+        "validation_thresholds": {
+          "0.03": {
+            "trades": 78,
+            "mean_pnl_per_trade": -0.0013435897435897465
+          },
+          "0.05": {
+            "trades": 51,
+            "mean_pnl_per_trade": -0.035249019607843136
+          },
+          "0.08": {
+            "trades": 18,
+            "mean_pnl_per_trade": -0.05812777777777779
+          }
+        }
+      },
+      "holdout_result": {
+        "market_brier": 0.07383203346456693,
+        "model_brier": 0.07598768390235651,
+        "model_minus_market_brier_bonferroni_ci": {
+          "mean": 0.002155650437789585,
+          "ci": [
+            -0.0004501852147088445,
+            0.004953719010449262
+          ]
+        },
+        "value": {
+          "opportunities": 1143,
+          "trades": 129,
+          "skips": 1014,
+          "win_rate": 0.5038759689922481,
+          "mean_expected_edge": 0.0717404217257113,
+          "total_pnl_per_share": -10.1463,
+          "mean_pnl_per_trade": -0.07865348837209303,
+          "max_drawdown_shares": 10.818500000000002,
+          "mean_pnl_ci95": [
+            -0.1532536627906977,
+            -0.002342790697674447
+          ],
+          "p_mean_pnl_le_0": 0.9795
+        },
+        "fade": {
+          "opportunities": 1143,
+          "trades": 31,
+          "skips": 1112,
+          "win_rate": 0.12903225806451613,
+          "mean_expected_edge": 0.05942453479835407,
+          "total_pnl_per_share": -1.7145000000000001,
+          "mean_pnl_per_trade": -0.05530645161290323,
+          "max_drawdown_shares": 2.5023,
+          "mean_pnl_ci95": [
+            -0.15243282258064514,
+            0.06036620967741935
+          ],
+          "p_mean_pnl_le_0": 0.8385
+        }
+      }
+    },
+    "300": {
+      "windows": 4221,
+      "train": 2321,
+      "validation": 632,
+      "holdout": 1266,
+      "validation_period": [
+        "2026-11-15T18:15:00+00:00",
+        "2026-11-22T11:30:00+00:00"
+      ],
+      "holdout_period": [
+        "2026-11-22T12:00:00+00:00",
+        "2026-12-05T23:45:00+00:00"
+      ],
+      "validation_market_brier": 0.12760411748417722,
+      "validation_models": {
+        "M0_logit_spot+mkt": {
+          "brier": 0.12869068770503622,
+          "minus_market": 0.0010865702208590067
+        },
+        "M1_logit_ext_C0.05": {
+          "brier": 0.12971870886801004,
+          "minus_market": 0.0021145913838328256
+        },
+        "M2_logit_ext_C0.25": {
+          "brier": 0.12895724117584503,
+          "minus_market": 0.001353123691667818
+        },
+        "M3_logit_mkt_only_momentum": {
+          "brier": 0.12788273157485283,
+          "minus_market": 0.00027861409067561627
+        },
+        "M4_hgb_all": {
+          "brier": 0.13304351498860323,
+          "minus_market": 0.0054393975044260134
+        },
+        "M5_hgb_spot+mkt": {
+          "brier": 0.13473766049425445,
+          "minus_market": 0.007133543010077237
+        }
+      },
+      "selected": {
+        "model": "M3_logit_mkt_only_momentum",
+        "min_edge": 0.03,
+        "validation_thresholds": {
+          "0.03": {
+            "trades": 17,
+            "mean_pnl_per_trade": 0.11784705882352942
+          },
+          "0.05": {
+            "trades": 4,
+            "mean_pnl_per_trade": 0.18134999999999996
+          },
+          "0.08": {
+            "trades": 0,
+            "mean_pnl_per_trade": null
+          }
+        }
+      },
+      "holdout_result": {
+        "market_brier": 0.12952968996840442,
+        "model_brier": 0.1309266400849025,
+        "model_minus_market_brier_bonferroni_ci": {
+          "mean": 0.0013969501164981016,
+          "ci": [
+            -0.00010599397277437601,
+            0.0029394908532508193
+          ]
+        },
+        "value": {
+          "opportunities": 1266,
+          "trades": 15,
+          "skips": 1251,
+          "win_rate": 0.4,
+          "mean_expected_edge": 0.037513489500975446,
+          "total_pnl_per_share": -1.6896000000000002,
+          "mean_pnl_per_trade": -0.11264000000000002,
+          "max_drawdown_shares": 2.1621,
+          "mean_pnl_ci95": [
+            -0.32940166666666665,
+            0.1067191666666665
+          ],
+          "p_mean_pnl_le_0": 0.835
+        },
+        "fade": {
+          "opportunities": 1266,
+          "trades": 3,
+          "skips": 1263,
+          "win_rate": 0.0,
+          "mean_expected_edge": 0.03887442027368196,
+          "total_pnl_per_share": -1.0569,
+          "mean_pnl_per_trade": -0.3523,
+          "max_drawdown_shares": 1.0569,
+          "mean_pnl_ci95": [
+            -0.37620000000000003,
+            -0.31470000000000004
+          ],
+          "p_mean_pnl_le_0": 1.0
+        }
+      }
+    },
+    "600": {
+      "windows": 4221,
+      "train": 2321,
+      "validation": 632,
+      "holdout": 1266,
+      "validation_period": [
+        "2026-11-15T18:15:00+00:00",
+        "2026-11-22T11:30:00+00:00"
+      ],
+      "holdout_period": [
+        "2026-11-22T12:00:00+00:00",
+        "2026-12-05T23:45:00+00:00"
+      ],
+      "validation_market_brier": 0.1964931954113924,
+      "validation_models": {
+        "M0_logit_spot+mkt": {
+          "brier": 0.19766928988350715,
+          "minus_market": 0.0011760944721147526
+        },
+        "M1_logit_ext_C0.05": {
+          "brier": 0.19761716918276634,
+          "minus_market": 0.0011239737713739373
+        },
+        "M2_logit_ext_C0.25": {
+          "brier": 0.19756265383099728,
+          "minus_market": 0.001069458419604874
+        },
+        "M3_logit_mkt_only_momentum": {
+          "brier": 0.19667187815909395,
+          "minus_market": 0.0001786827477015529
+        },
+        "M4_hgb_all": {
+          "brier": 0.20368636535258966,
+          "minus_market": 0.007193169941197258
+        },
+        "M5_hgb_spot+mkt": {
+          "brier": 0.20412971292382454,
+          "minus_market": 0.007636517512432134
+        }
+      },
+      "selected": {
+        "model": "M3_logit_mkt_only_momentum",
+        "min_edge": 0.03,
+        "validation_thresholds": {
+          "0.03": {
+            "trades": 0,
+            "mean_pnl_per_trade": null
+          },
+          "0.05": {
+            "trades": 0,
+            "mean_pnl_per_trade": null
+          },
+          "0.08": {
+            "trades": 0,
+            "mean_pnl_per_trade": null
+          }
+        }
+      },
+      "holdout_result": {
+        "market_brier": 0.19897981773301737,
+        "model_brier": 0.19896530593010062,
+        "model_minus_market_brier_bonferroni_ci": {
+          "mean": -1.4511802916779586e-05,
+          "ci": [
+            -0.0016515996451651443,
+            0.0015204166555881614
+          ]
+        },
+        "value": {
+          "opportunities": 1266,
+          "trades": 0,
+          "skips": 1266,
+          "win_rate": null,
+          "mean_expected_edge": null,
+          "total_pnl_per_share": 0.0,
+          "mean_pnl_per_trade": null,
+          "max_drawdown_shares": 0.0,
+          "mean_pnl_ci95": null,
+          "p_mean_pnl_le_0": null
+        },
+        "fade": {
+          "opportunities": 1266,
+          "trades": 0,
+          "skips": 1266,
+          "win_rate": null,
+          "mean_expected_edge": null,
+          "total_pnl_per_share": 0.0,
+          "mean_pnl_per_trade": null,
+          "max_drawdown_shares": 0.0,
+          "mean_pnl_ci95": null,
+          "p_mean_pnl_le_0": null
+        }
+      }
+    }
+  }
+}

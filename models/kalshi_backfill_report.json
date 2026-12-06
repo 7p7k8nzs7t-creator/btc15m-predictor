@@ -1,0 +1,2312 @@
+{
+  "generated_utc": "2026-12-06T00:28:15.711347+00:00",
+  "windows_in_range": 4263,
+  "windows_with_data": 4221,
+  "period_utc": [
+    "2026-10-22T00:15:00+00:00",
+    "2026-12-06T00:00:00+00:00"
+  ],
+  "up_rate_all": 0.47145226249703864,
+  "settlement_proxy_error": {
+    "n": 4221,
+    "level_offset_mean_bps": 13.443880920495344,
+    "level_offset_std_bps": 3.5195969567698655,
+    "level_offset_abs_p90_bps": 17.986642512814807,
+    "window_move_error_mean_bps": -0.001169784083397007,
+    "window_move_error_std_bps": 0.9381321208255743,
+    "window_move_error_abs_p50_bps": 0.5175669661022662,
+    "window_move_error_abs_p90_bps": 1.3746227854029707,
+    "note": "level_offset = Binance BTCUSDT 60s mean minus Kalshi's published BRTI 60s average at the close. window_move_error = (Binance 60s-mean move from open to close) minus (BRTI's published move); this is the noise left after anchoring to Binance's own open average."
+  },
+  "caveats": [
+    "Binance BTCUSDT is a proxy for Kalshi's settlement index (CF Benchmarks BRTI); see settlement_proxy_error.",
+    "Quotes are the Yes bid/ask at the end of each 1-minute candle; fills assume the ask + Kalshi taker fee + slippage, one-share sizing.",
+    "Spot-only features; the live collector adds Coinbase flow/book features that have no public history."
+  ],
+  "horizons": {
+    "60": {
+      "usable_windows": 2348,
+      "train_windows": 1643,
+      "test_windows": 704,
+      "test_period_utc": [
+        "2026-11-23T00:15:00+00:00",
+        "2026-12-05T22:30:00+00:00"
+      ],
+      "up_rate_train": 0.4716981132075472,
+      "up_rate_test": 0.4758522727272727,
+      "median_spread": 0.0010000000000000009,
+      "market_mid": {
+        "n": 704,
+        "brier": 0.05864691406249999,
+        "log_loss": 0.20112421931553992,
+        "accuracy": 0.921875,
+        "ece": 0.022044034090909086,
+        "calibration": [
+          {
+            "bin": "0.0-0.1",
+            "n": 274,
+            "mean_prob": 0.012335766423357665,
+            "observed_up": 0.029197080291970802
+          },
+          {
+            "bin": "0.1-0.2",
+            "n": 41,
+            "mean_prob": 0.14951219512195124,
+            "observed_up": 0.07317073170731707
+          },
+          {
+            "bin": "0.2-0.3",
+            "n": 21,
+            "mean_prob": 0.24857142857142855,
+            "observed_up": 0.19047619047619047
+          },
+          {
+            "bin": "0.3-0.4",
+            "n": 20,
+            "mean_prob": 0.34550000000000003,
+            "observed_up": 0.4
+          },
+          {
+            "bin": "0.4-0.5",
+            "n": 10,
+            "mean_prob": 0.44899999999999995,
+            "observed_up": 0.3
+          },
+          {
+            "bin": "0.5-0.6",
+            "n": 13,
+            "mean_prob": 0.541923076923077,
+            "observed_up": 0.46153846153846156
+          },
+          {
+            "bin": "0.6-0.7",
+            "n": 22,
+            "mean_prob": 0.6572727272727273,
+            "observed_up": 0.6818181818181818
+          },
+          {
+            "bin": "0.7-0.8",
+            "n": 37,
+            "mean_prob": 0.7459459459459461,
+            "observed_up": 0.7567567567567568
+          },
+          {
+            "bin": "0.8-0.9",
+            "n": 22,
+            "mean_prob": 0.852727272727273,
+            "observed_up": 0.8636363636363636
+          },
+          {
+            "bin": "0.9-1.0",
+            "n": 244,
+            "mean_prob": 0.9805573770491803,
+            "observed_up": 0.9877049180327869
+          }
+        ]
+      },
+      "spot_model": {
+        "n": 704,
+        "brier": 0.0629595214036643,
+        "log_loss": 0.2214513498668807,
+        "accuracy": 0.9204545454545454,
+        "ece": 0.02601793767505671,
+        "calibration": [
+          {
+            "bin": "0.0-0.1",
+            "n": 275,
+            "mean_prob": 0.014873980061322676,
+            "observed_up": 0.02181818181818182
+          },
+          {
+            "bin": "0.1-0.2",
+            "n": 29,
+            "mean_prob": 0.14130324366647867,
+            "observed_up": 0.1724137931034483
+          },
+          {
+            "bin": "0.2-0.3",
+            "n": 23,
+            "mean_prob": 0.24381923006062006,
+            "observed_up": 0.21739130434782608
+          },
+          {
+            "bin": "0.3-0.4",
+            "n": 24,
+            "mean_prob": 0.3446625715663361,
+            "observed_up": 0.25
+          },
+          {
+            "bin": "0.4-0.5",
+            "n": 12,
+            "mean_prob": 0.4433348651120081,
+            "observed_up": 0.25
+          },
+          {
+            "bin": "0.5-0.6",
+            "n": 14,
+            "mean_prob": 0.559293231576163,
+            "observed_up": 0.42857142857142855
+          },
+          {
+            "bin": "0.6-0.7",
+            "n": 29,
+            "mean_prob": 0.6487880626510546,
+            "observed_up": 0.7241379310344828
+          },
+          {
+            "bin": "0.7-0.8",
+            "n": 29,
+            "mean_prob": 0.7493622211842117,
+            "observed_up": 0.7931034482758621
+          },
+          {
+            "bin": "0.8-0.9",
+            "n": 40,
+            "mean_prob": 0.8507729809071165,
+            "observed_up": 0.925
+          },
+          {
+            "bin": "0.9-1.0",
+            "n": 229,
+            "mean_prob": 0.9827605962512761,
+            "observed_up": 0.9737991266375546
+          }
+        ]
+      },
+      "spot_plus_market_model": {
+        "n": 704,
+        "brier": 0.060402505922784865,
+        "log_loss": 0.20702042813011,
+        "accuracy": 0.9204545454545454,
+        "ece": 0.024392801996567334,
+        "calibration": [
+          {
+            "bin": "0.0-0.1",
+            "n": 279,
+            "mean_prob": 0.012798277037826218,
+            "observed_up": 0.025089605734767026
+          },
+          {
+            "bin": "0.1-0.2",
+            "n": 32,
+            "mean_prob": 0.155682124229135,
+            "observed_up": 0.09375
+          },
+          {
+            "bin": "0.2-0.3",
+            "n": 24,
+            "mean_prob": 0.24281822572201772,
+            "observed_up": 0.3333333333333333
+          },
+          {
+            "bin": "0.3-0.4",
+            "n": 16,
+            "mean_prob": 0.34859747304107314,
+            "observed_up": 0.3125
+          },
+          {
+            "bin": "0.4-0.5",
+            "n": 14,
+            "mean_prob": 0.43413767726540436,
+            "observed_up": 0.21428571428571427
+          },
+          {
+            "bin": "0.5-0.6",
+            "n": 13,
+            "mean_prob": 0.551641183637049,
+            "observed_up": 0.38461538461538464
+          },
+          {
+            "bin": "0.6-0.7",
+            "n": 18,
+            "mean_prob": 0.6538411098766063,
+            "observed_up": 0.7222222222222222
+          },
+          {
+            "bin": "0.7-0.8",
+            "n": 35,
+            "mean_prob": 0.7462471125091272,
+            "observed_up": 0.8
+          },
+          {
+            "bin": "0.8-0.9",
+            "n": 31,
+            "mean_prob": 0.8513160924440113,
+            "observed_up": 0.8387096774193549
+          },
+          {
+            "bin": "0.9-1.0",
+            "n": 242,
+            "mean_prob": 0.9804100369971593,
+            "observed_up": 0.9793388429752066
+          }
+        ]
+      },
+      "distance_z_baseline": {
+        "n": 704,
+        "brier": 0.06031566974679459,
+        "log_loss": 0.2180686268734466,
+        "accuracy": 0.921875,
+        "ece": 0.023083493828146576,
+        "calibration": [
+          {
+            "bin": "0.0-0.1",
+            "n": 286,
+            "mean_prob": 0.010840912005390465,
+            "observed_up": 0.03146853146853147
+          },
+          {
+            "bin": "0.1-0.2",
+            "n": 30,
+            "mean_prob": 0.14100225902732286,
+            "observed_up": 0.1
+          },
+          {
+            "bin": "0.2-0.3",
+            "n": 15,
+            "mean_prob": 0.24592309292828776,
+            "observed_up": 0.06666666666666667
+          },
+          {
+            "bin": "0.3-0.4",
+            "n": 22,
+            "mean_prob": 0.351620177137793,
+            "observed_up": 0.3181818181818182
+          },
+          {
+            "bin": "0.4-0.5",
+            "n": 13,
+            "mean_prob": 0.4502855155014925,
+            "observed_up": 0.46153846153846156
+          },
+          {
+            "bin": "0.5-0.6",
+            "n": 22,
+            "mean_prob": 0.5523174457072187,
+            "observed_up": 0.5454545454545454
+          },
+          {
+            "bin": "0.6-0.7",
+            "n": 26,
+            "mean_prob": 0.6508858028266139,
+            "observed_up": 0.7692307692307693
+          },
+          {
+            "bin": "0.7-0.8",
+            "n": 25,
+            "mean_prob": 0.7619334033766436,
+            "observed_up": 0.8
+          },
+          {
+            "bin": "0.8-0.9",
+            "n": 25,
+            "mean_prob": 0.8564264346352068,
+            "observed_up": 0.84
+          },
+          {
+            "bin": "0.9-1.0",
+            "n": 240,
+            "mean_prob": 0.9873339808948745,
+            "observed_up": 0.9833333333333333
+          }
+        ]
+      },
+      "climatology": {
+        "n": 704,
+        "brier": 0.24943414430887734,
+        "log_loss": 0.6920151158454494,
+        "accuracy": 0.5241477272727273,
+        "ece": 0.0041541595197254755,
+        "calibration": [
+          {
+            "bin": "0.4-0.5",
+            "n": 704,
+            "mean_prob": 0.47169811320754723,
+            "observed_up": 0.4758522727272727
+          }
+        ]
+      },
+      "spot_minus_market_brier": {
+        "n": 704,
+        "mean": 0.004312607341164308,
+        "ci95": [
+          0.0002900843319993632,
+          0.008502870080951722
+        ]
+      },
+      "spot_plus_market_minus_market_brier": {
+        "n": 704,
+        "mean": 0.0017555918602848613,
+        "ci95": [
+          -0.0003116466823595124,
+          0.004025602450140855
+        ]
+      },
+      "trading_spot_model": {
+        "value_slip0": {
+          "opportunities": 704,
+          "trades": 203,
+          "skips": 501,
+          "skip_reasons": {
+            "edge_below_min": 492,
+            "coinflip": 9
+          },
+          "win_rate": 0.3793103448275862,
+          "mean_expected_edge": 0.09079151149081302,
+          "mean_pnl_per_trade": -0.006776847290640388,
+          "total_pnl_per_share": -1.3756999999999988,
+          "max_drawdown_shares": 5.536,
+          "mean_pnl_ci95": [
+            -0.05575120689655172,
+            0.041920689655172406
+          ],
+          "p_mean_pnl_le_0": 0.622
+        },
+        "value_slip0.01": {
+          "opportunities": 704,
+          "trades": 166,
+          "skips": 538,
+          "skip_reasons": {
+            "edge_below_min": 529,
+            "coinflip": 9
+          },
+          "win_rate": 0.4036144578313253,
+          "mean_expected_edge": 0.09304317881644676,
+          "mean_pnl_per_trade": -0.000346385542168678,
+          "total_pnl_per_share": -0.05750000000000055,
+          "max_drawdown_shares": 6.113799999999999,
+          "mean_pnl_ci95": [
+            -0.05904430722891566,
+            0.056609141566265044
+          ],
+          "p_mean_pnl_le_0": 0.491
+        },
+        "fade_slip0": {
+          "opportunities": 704,
+          "trades": 117,
+          "skips": 587,
+          "skip_reasons": {
+            "edge_below_min": 542,
+            "odds_not_stretched": 42,
+            "coinflip": 3
+          },
+          "win_rate": 0.11965811965811966,
+          "mean_expected_edge": 0.0878370978381895,
+          "mean_pnl_per_trade": -0.00787179487179487,
+          "total_pnl_per_share": -0.9209999999999999,
+          "max_drawdown_shares": 3.4918999999999984,
+          "mean_pnl_ci95": [
+            -0.06121416666666666,
+            0.048343482905982844
+          ],
+          "p_mean_pnl_le_0": 0.63
+        },
+        "fade_slip0.01": {
+          "opportunities": 704,
+          "trades": 93,
+          "skips": 611,
+          "skip_reasons": {
+            "edge_below_min": 566,
+            "odds_not_stretched": 42,
+            "coinflip": 3
+          },
+          "win_rate": 0.15053763440860216,
+          "mean_expected_edge": 0.09096127508219624,
+          "mean_pnl_per_trade": -0.0007967741935483925,
+          "total_pnl_per_share": -0.0741000000000005,
+          "max_drawdown_shares": 3.1954000000000002,
+          "mean_pnl_ci95": [
+            -0.06538013440860214,
+            0.0747355376344086
+          ],
+          "p_mean_pnl_le_0": 0.5115
+        }
+      },
+      "trading_spot_plus_market_model": {
+        "value_slip0": {
+          "opportunities": 704,
+          "trades": 90,
+          "skips": 614,
+          "skip_reasons": {
+            "edge_below_min": 603,
+            "coinflip": 11
+          },
+          "win_rate": 0.4777777777777778,
+          "mean_expected_edge": 0.06102597506601039,
+          "mean_pnl_per_trade": -0.045309999999999996,
+          "total_pnl_per_share": -4.0779,
+          "max_drawdown_shares": 6.354900000000001,
+          "mean_pnl_ci95": [
+            -0.12647713888888884,
+            0.03175152777777773
+          ],
+          "p_mean_pnl_le_0": 0.874
+        },
+        "value_slip0.01": {
+          "opportunities": 704,
+          "trades": 66,
+          "skips": 638,
+          "skip_reasons": {
+            "edge_below_min": 627,
+            "coinflip": 11
+          },
+          "win_rate": 0.45454545454545453,
+          "mean_expected_edge": 0.06068726377388715,
+          "mean_pnl_per_trade": -0.08440454545454547,
+          "total_pnl_per_share": -5.570700000000001,
+          "max_drawdown_shares": 7.290000000000001,
+          "mean_pnl_ci95": [
+            -0.18411409090909092,
+            0.018792499999999934
+          ],
+          "p_mean_pnl_le_0": 0.9525
+        },
+        "fade_slip0": {
+          "opportunities": 704,
+          "trades": 33,
+          "skips": 671,
+          "skip_reasons": {
+            "edge_below_min": 628,
+            "odds_not_stretched": 42,
+            "coinflip": 1
+          },
+          "win_rate": 0.12121212121212122,
+          "mean_expected_edge": 0.057941865077183984,
+          "mean_pnl_per_trade": -0.05849090909090909,
+          "total_pnl_per_share": -1.9302000000000001,
+          "max_drawdown_shares": 3.2274000000000003,
+          "mean_pnl_ci95": [
+            -0.14813333333333334,
+            0.04983696969696946
+          ],
+          "p_mean_pnl_le_0": 0.8715
+        },
+        "fade_slip0.01": {
+          "opportunities": 704,
+          "trades": 22,
+          "skips": 682,
+          "skip_reasons": {
+            "edge_below_min": 639,
+            "odds_not_stretched": 42,
+            "coinflip": 1
+          },
+          "win_rate": 0.13636363636363635,
+          "mean_expected_edge": 0.058818043399971896,
+          "mean_pnl_per_trade": -0.07200000000000001,
+          "total_pnl_per_share": -1.584,
+          "max_drawdown_shares": 2.7719,
+          "mean_pnl_ci95": [
+            -0.19479613636363632,
+            0.07257738636363628
+          ],
+          "p_mean_pnl_le_0": 0.845
+        }
+      },
+      "holdout_thirds": [
+        {
+          "period": [
+            "2026-11-23T00:15:00+00:00",
+            "2026-11-27T10:30:00+00:00"
+          ],
+          "windows": 235,
+          "market_brier": 0.06730570957446809,
+          "spot_brier": 0.06681965790351932,
+          "spot_plus_market_brier": 0.06670863457192794
+        },
+        {
+          "period": [
+            "2026-11-27T11:00:00+00:00",
+            "2026-12-01T10:15:00+00:00"
+          ],
+          "windows": 235,
+          "market_brier": 0.05379018829787234,
+          "spot_brier": 0.06001593453138708,
+          "spot_plus_market_brier": 0.05610264506171125
+        },
+        {
+          "period": [
+            "2026-12-01T10:45:00+00:00",
+            "2026-12-05T22:15:00+00:00"
+          ],
+          "windows": 234,
+          "market_brier": 0.054828596153846165,
+          "spot_brier": 0.062039054897336195,
+          "spot_plus_market_brier": 0.05838766434074928
+        }
+      ],
+      "walk_forward": [
+        {
+          "period": [
+            "2026-11-06T02:30:00+00:00",
+            "2026-11-13T17:00:00+00:00"
+          ],
+          "windows": 390,
+          "market_brier": 0.05468805576923077,
+          "spot_brier": 0.06624117199800623,
+          "spot_plus_market_brier": 0.05694460094821436,
+          "value_trades": 64,
+          "value_mean_pnl_per_trade": -0.02578281249999999
+        },
+        {
+          "period": [
+            "2026-11-13T19:00:00+00:00",
+            "2026-11-21T15:30:00+00:00"
+          ],
+          "windows": 390,
+          "market_brier": 0.07267686153846155,
+          "spot_brier": 0.07904236007648252,
+          "spot_plus_market_brier": 0.07616349942958316,
+          "value_trades": 48,
+          "value_mean_pnl_per_trade": 0.0549875
+        },
+        {
+          "period": [
+            "2026-11-21T16:30:00+00:00",
+            "2026-11-28T14:00:00+00:00"
+          ],
+          "windows": 390,
+          "market_brier": 0.05861631089743589,
+          "spot_brier": 0.06547370580141196,
+          "spot_plus_market_brier": 0.06191710476329622,
+          "value_trades": 40,
+          "value_mean_pnl_per_trade": -0.044290000000000024
+        },
+        {
+          "period": [
+            "2026-11-28T14:45:00+00:00",
+            "2026-12-05T22:15:00+00:00"
+          ],
+          "windows": 392,
+          "market_brier": 0.05367965051020408,
+          "spot_brier": 0.0636341854714749,
+          "spot_plus_market_brier": 0.059673343543951506,
+          "value_trades": 42,
+          "value_mean_pnl_per_trade": -0.13564761904761904
+        }
+      ]
+    },
+    "120": {
+      "usable_windows": 3811,
+      "train_windows": 2667,
+      "test_windows": 1143,
+      "test_period_utc": [
+        "2026-11-22T23:15:00+00:00",
+        "2026-12-06T00:00:00+00:00"
+      ],
+      "up_rate_train": 0.4645669291338583,
+      "up_rate_test": 0.47506561679790027,
+      "median_spread": 0.0010000000000000009,
+      "market_mid": {
+        "n": 1143,
+        "brier": 0.07383203346456693,
+        "log_loss": 0.23408635483059514,
+        "accuracy": 0.8932633420822397,
+        "ece": 0.026072178477690302,
+        "calibration": [
+          {
+            "bin": "0.0-0.1",
+            "n": 427,
+            "mean_prob": 0.018277517564402813,
+            "observed_up": 0.0234192037470726
+          },
+          {
+            "bin": "0.1-0.2",
+            "n": 58,
+            "mean_prob": 0.1482758620689655,
+            "observed_up": 0.1724137931034483
+          },
+          {
+            "bin": "0.2-0.3",
+            "n": 40,
+            "mean_prob": 0.25125000000000003,
+            "observed_up": 0.35
+          },
+          {
+            "bin": "0.3-0.4",
+            "n": 30,
+            "mean_prob": 0.351,
+            "observed_up": 0.3333333333333333
+          },
+          {
+            "bin": "0.4-0.5",
+            "n": 45,
+            "mean_prob": 0.4534444444444445,
+            "observed_up": 0.37777777777777777
+          },
+          {
+            "bin": "0.5-0.6",
+            "n": 34,
+            "mean_prob": 0.5541176470588235,
+            "observed_up": 0.38235294117647056
+          },
+          {
+            "bin": "0.6-0.7",
+            "n": 44,
+            "mean_prob": 0.6536363636363637,
+            "observed_up": 0.6363636363636364
+          },
+          {
+            "bin": "0.7-0.8",
+            "n": 41,
+            "mean_prob": 0.748658536585366,
+            "observed_up": 0.8292682926829268
+          },
+          {
+            "bin": "0.8-0.9",
+            "n": 67,
+            "mean_prob": 0.8520149253731344,
+            "observed_up": 0.7910447761194029
+          },
+          {
+            "bin": "0.9-1.0",
+            "n": 357,
+            "mean_prob": 0.979467787114846,
+            "observed_up": 0.9915966386554622
+          }
+        ]
+      },
+      "spot_model": {
+        "n": 1143,
+        "brier": 0.07716843790644853,
+        "log_loss": 0.2491350020532176,
+        "accuracy": 0.8888888888888888,
+        "ece": 0.019216452925019743,
+        "calibration": [
+          {
+            "bin": "0.0-0.1",
+            "n": 415,
+            "mean_prob": 0.017487408733457322,
+            "observed_up": 0.01927710843373494
+          },
+          {
+            "bin": "0.1-0.2",
+            "n": 58,
+            "mean_prob": 0.14282118268215907,
+            "observed_up": 0.1724137931034483
+          },
+          {
+            "bin": "0.2-0.3",
+            "n": 44,
+            "mean_prob": 0.244836566000452,
+            "observed_up": 0.2727272727272727
+          },
+          {
+            "bin": "0.3-0.4",
+            "n": 39,
+            "mean_prob": 0.3483964623063206,
+            "observed_up": 0.4358974358974359
+          },
+          {
+            "bin": "0.4-0.5",
+            "n": 39,
+            "mean_prob": 0.45557375593489113,
+            "observed_up": 0.358974358974359
+          },
+          {
+            "bin": "0.5-0.6",
+            "n": 34,
+            "mean_prob": 0.5519522673063539,
+            "observed_up": 0.47058823529411764
+          },
+          {
+            "bin": "0.6-0.7",
+            "n": 41,
+            "mean_prob": 0.6525590940267392,
+            "observed_up": 0.5609756097560976
+          },
+          {
+            "bin": "0.7-0.8",
+            "n": 53,
+            "mean_prob": 0.7533006302576092,
+            "observed_up": 0.7924528301886793
+          },
+          {
+            "bin": "0.8-0.9",
+            "n": 62,
+            "mean_prob": 0.8577332855620564,
+            "observed_up": 0.8548387096774194
+          },
+          {
+            "bin": "0.9-1.0",
+            "n": 358,
+            "mean_prob": 0.9785541148632588,
+            "observed_up": 0.9720670391061452
+          }
+        ]
+      },
+      "spot_plus_market_model": {
+        "n": 1143,
+        "brier": 0.07481536704261331,
+        "log_loss": 0.23680966820698068,
+        "accuracy": 0.8880139982502188,
+        "ece": 0.03181159564523347,
+        "calibration": [
+          {
+            "bin": "0.0-0.1",
+            "n": 423,
+            "mean_prob": 0.0186725787810276,
+            "observed_up": 0.02127659574468085
+          },
+          {
+            "bin": "0.1-0.2",
+            "n": 56,
+            "mean_prob": 0.15571433946808486,
+            "observed_up": 0.21428571428571427
+          },
+          {
+            "bin": "0.2-0.3",
+            "n": 42,
+            "mean_prob": 0.24265372758698783,
+            "observed_up": 0.19047619047619047
+          },
+          {
+            "bin": "0.3-0.4",
+            "n": 32,
+            "mean_prob": 0.35064910125315285,
+            "observed_up": 0.5
+          },
+          {
+            "bin": "0.4-0.5",
+            "n": 41,
+            "mean_prob": 0.455383628596186,
+            "observed_up": 0.3902439024390244
+          },
+          {
+            "bin": "0.5-0.6",
+            "n": 32,
+            "mean_prob": 0.5469212114062718,
+            "observed_up": 0.34375
+          },
+          {
+            "bin": "0.6-0.7",
+            "n": 42,
+            "mean_prob": 0.6519220329917526,
+            "observed_up": 0.5714285714285714
+          },
+          {
+            "bin": "0.7-0.8",
+            "n": 44,
+            "mean_prob": 0.7559132983328961,
+            "observed_up": 0.8181818181818182
+          },
+          {
+            "bin": "0.8-0.9",
+            "n": 67,
+            "mean_prob": 0.8499283479404589,
+            "observed_up": 0.7611940298507462
+          },
+          {
+            "bin": "0.9-1.0",
+            "n": 364,
+            "mean_prob": 0.9786524032140785,
+            "observed_up": 0.989010989010989
+          }
+        ]
+      },
+      "distance_z_baseline": {
+        "n": 1143,
+        "brier": 0.07975028461463281,
+        "log_loss": 0.28212595237906835,
+        "accuracy": 0.8941382327209099,
+        "ece": 0.03478713586696361,
+        "calibration": [
+          {
+            "bin": "0.0-0.1",
+            "n": 447,
+            "mean_prob": 0.012052592516202432,
+            "observed_up": 0.03803131991051454
+          },
+          {
+            "bin": "0.1-0.2",
+            "n": 53,
+            "mean_prob": 0.14846291938283135,
+            "observed_up": 0.2641509433962264
+          },
+          {
+            "bin": "0.2-0.3",
+            "n": 33,
+            "mean_prob": 0.24215378415497638,
+            "observed_up": 0.21212121212121213
+          },
+          {
+            "bin": "0.3-0.4",
+            "n": 34,
+            "mean_prob": 0.34508442392045247,
+            "observed_up": 0.35294117647058826
+          },
+          {
+            "bin": "0.4-0.5",
+            "n": 32,
+            "mean_prob": 0.45089452767700544,
+            "observed_up": 0.3125
+          },
+          {
+            "bin": "0.5-0.6",
+            "n": 35,
+            "mean_prob": 0.5463873500051394,
+            "observed_up": 0.45714285714285713
+          },
+          {
+            "bin": "0.6-0.7",
+            "n": 33,
+            "mean_prob": 0.6545256756182981,
+            "observed_up": 0.696969696969697
+          },
+          {
+            "bin": "0.7-0.8",
+            "n": 37,
+            "mean_prob": 0.7538505012314102,
+            "observed_up": 0.7837837837837838
+          },
+          {
+            "bin": "0.8-0.9",
+            "n": 57,
+            "mean_prob": 0.8448979688196513,
+            "observed_up": 0.8245614035087719
+          },
+          {
+            "bin": "0.9-1.0",
+            "n": 382,
+            "mean_prob": 0.9883245677920287,
+            "observed_up": 0.9633507853403142
+          }
+        ]
+      },
+      "climatology": {
+        "n": 1143,
+        "brier": 0.24948849897699793,
+        "log_loss": 0.6921245710198601,
+        "accuracy": 0.5249343832020997,
+        "ece": 0.010498687664041995,
+        "calibration": [
+          {
+            "bin": "0.4-0.5",
+            "n": 1143,
+            "mean_prob": 0.4645669291338583,
+            "observed_up": 0.47506561679790027
+          }
+        ]
+      },
+      "spot_minus_market_brier": {
+        "n": 1143,
+        "mean": 0.0033364044418816062,
+        "ci95": [
+          0.00025336848751358404,
+          0.006553550262951886
+        ]
+      },
+      "spot_plus_market_minus_market_brier": {
+        "n": 1143,
+        "mean": 0.0009833335780463897,
+        "ci95": [
+          -0.0008666555852931308,
+          0.0029963717806456075
+        ]
+      },
+      "trading_spot_model": {
+        "value_slip0": {
+          "opportunities": 1143,
+          "trades": 313,
+          "skips": 830,
+          "skip_reasons": {
+            "edge_below_min": 789,
+            "coinflip": 40,
+            "wide_spread": 1
+          },
+          "win_rate": 0.40894568690095845,
+          "mean_expected_edge": 0.07869362443560904,
+          "mean_pnl_per_trade": -0.005567412140575083,
+          "total_pnl_per_share": -1.7426000000000008,
+          "max_drawdown_shares": 4.4872,
+          "mean_pnl_ci95": [
+            -0.04551170926517573,
+            0.03321368210862616
+          ],
+          "p_mean_pnl_le_0": 0.6155
+        },
+        "value_slip0.01": {
+          "opportunities": 1143,
+          "trades": 258,
+          "skips": 885,
+          "skip_reasons": {
+            "edge_below_min": 844,
+            "coinflip": 40,
+            "wide_spread": 1
+          },
+          "win_rate": 0.4186046511627907,
+          "mean_expected_edge": 0.0780026126207365,
+          "mean_pnl_per_trade": -0.016839147286821704,
+          "total_pnl_per_share": -4.3445,
+          "max_drawdown_shares": 6.2262,
+          "mean_pnl_ci95": [
+            -0.062273284883720935,
+            0.029844631782945705
+          ],
+          "p_mean_pnl_le_0": 0.7625
+        },
+        "fade_slip0": {
+          "opportunities": 1143,
+          "trades": 164,
+          "skips": 979,
+          "skip_reasons": {
+            "edge_below_min": 860,
+            "odds_not_stretched": 115,
+            "coinflip": 4
+          },
+          "win_rate": 0.1402439024390244,
+          "mean_expected_edge": 0.06958852409686643,
+          "mean_pnl_per_trade": 0.022332926829268285,
+          "total_pnl_per_share": 3.662599999999999,
+          "max_drawdown_shares": 2.1528,
+          "mean_pnl_ci95": [
+            -0.02539053353658537,
+            0.0778765243902439
+          ],
+          "p_mean_pnl_le_0": 0.1995
+        },
+        "fade_slip0.01": {
+          "opportunities": 1143,
+          "trades": 129,
+          "skips": 1014,
+          "skip_reasons": {
+            "edge_below_min": 895,
+            "odds_not_stretched": 115,
+            "coinflip": 4
+          },
+          "win_rate": 0.16279069767441862,
+          "mean_expected_edge": 0.0685926040097512,
+          "mean_pnl_per_trade": 0.019644186046511622,
+          "total_pnl_per_share": 2.534099999999999,
+          "max_drawdown_shares": 2.1513000000000004,
+          "mean_pnl_ci95": [
+            -0.03600453488372094,
+            0.08184763565891452
+          ],
+          "p_mean_pnl_le_0": 0.2525
+        }
+      },
+      "trading_spot_plus_market_model": {
+        "value_slip0": {
+          "opportunities": 1143,
+          "trades": 119,
+          "skips": 1024,
+          "skip_reasons": {
+            "edge_below_min": 982,
+            "coinflip": 42
+          },
+          "win_rate": 0.4789915966386555,
+          "mean_expected_edge": 0.06785469210830268,
+          "mean_pnl_per_trade": -0.018429411764705878,
+          "total_pnl_per_share": -2.1930999999999994,
+          "max_drawdown_shares": 6.9141,
+          "mean_pnl_ci95": [
+            -0.09616855042016803,
+            0.05616193277310921
+          ],
+          "p_mean_pnl_le_0": 0.673
+        },
+        "value_slip0.01": {
+          "opportunities": 1143,
+          "trades": 86,
+          "skips": 1057,
+          "skip_reasons": {
+            "edge_below_min": 1015,
+            "coinflip": 42
+          },
+          "win_rate": 0.5,
+          "mean_expected_edge": 0.07052265315019256,
+          "mean_pnl_per_trade": -0.04209767441860466,
+          "total_pnl_per_share": -3.6204000000000005,
+          "max_drawdown_shares": 5.2965,
+          "mean_pnl_ci95": [
+            -0.1320014825581396,
+            0.052409476744185966
+          ],
+          "p_mean_pnl_le_0": 0.812
+        },
+        "fade_slip0": {
+          "opportunities": 1143,
+          "trades": 45,
+          "skips": 1098,
+          "skip_reasons": {
+            "edge_below_min": 982,
+            "odds_not_stretched": 115,
+            "coinflip": 1
+          },
+          "win_rate": 0.24444444444444444,
+          "mean_expected_edge": 0.05013543764868694,
+          "mean_pnl_per_trade": 0.0636711111111111,
+          "total_pnl_per_share": 2.8651999999999993,
+          "max_drawdown_shares": 2.7442,
+          "mean_pnl_ci95": [
+            -0.046409000000000006,
+            0.1851287222222222
+          ],
+          "p_mean_pnl_le_0": 0.1295
+        },
+        "fade_slip0.01": {
+          "opportunities": 1143,
+          "trades": 25,
+          "skips": 1118,
+          "skip_reasons": {
+            "edge_below_min": 1002,
+            "odds_not_stretched": 115,
+            "coinflip": 1
+          },
+          "win_rate": 0.2,
+          "mean_expected_edge": 0.05168191650482562,
+          "mean_pnl_per_trade": 0.009456000000000004,
+          "total_pnl_per_share": 0.2364000000000001,
+          "max_drawdown_shares": 2.0146,
+          "mean_pnl_ci95": [
+            -0.12923269999999998,
+            0.16812449999999998
+          ],
+          "p_mean_pnl_le_0": 0.457
+        }
+      },
+      "holdout_thirds": [
+        {
+          "period": [
+            "2026-11-22T23:15:00+00:00",
+            "2026-11-27T08:45:00+00:00"
+          ],
+          "windows": 381,
+          "market_brier": 0.07211844619422572,
+          "spot_brier": 0.07245007418735559,
+          "spot_plus_market_brier": 0.07131773529981915
+        },
+        {
+          "period": [
+            "2026-11-27T09:00:00+00:00",
+            "2026-12-01T15:45:00+00:00"
+          ],
+          "windows": 381,
+          "market_brier": 0.08858150656167978,
+          "spot_brier": 0.09282732964146545,
+          "spot_plus_market_brier": 0.09018044130997838
+        },
+        {
+          "period": [
+            "2026-12-01T16:00:00+00:00",
+            "2026-12-05T23:45:00+00:00"
+          ],
+          "windows": 381,
+          "market_brier": 0.06079614763779528,
+          "spot_brier": 0.06622790989052456,
+          "spot_plus_market_brier": 0.06294792451804242
+        }
+      ],
+      "walk_forward": [
+        {
+          "period": [
+            "2026-11-06T07:45:00+00:00",
+            "2026-11-13T21:30:00+00:00"
+          ],
+          "windows": 634,
+          "market_brier": 0.06789125828075711,
+          "spot_brier": 0.07434360699539072,
+          "spot_plus_market_brier": 0.06875620092145815,
+          "value_trades": 72,
+          "value_mean_pnl_per_trade": -0.02614166666666666
+        },
+        {
+          "period": [
+            "2026-11-13T22:00:00+00:00",
+            "2026-11-21T13:45:00+00:00"
+          ],
+          "windows": 634,
+          "market_brier": 0.08103781664037854,
+          "spot_brier": 0.08425972568935756,
+          "spot_plus_market_brier": 0.08229634748287895,
+          "value_trades": 76,
+          "value_mean_pnl_per_trade": -0.04343552631578948
+        },
+        {
+          "period": [
+            "2026-11-21T14:15:00+00:00",
+            "2026-11-28T18:00:00+00:00"
+          ],
+          "windows": 634,
+          "market_brier": 0.07420627168769715,
+          "spot_brier": 0.07733588570424454,
+          "spot_plus_market_brier": 0.07449726408505147,
+          "value_trades": 37,
+          "value_mean_pnl_per_trade": -0.048543243243243245
+        },
+        {
+          "period": [
+            "2026-11-28T18:30:00+00:00",
+            "2026-12-05T23:45:00+00:00"
+          ],
+          "windows": 635,
+          "market_brier": 0.07118386968503937,
+          "spot_brier": 0.07554272510304914,
+          "spot_plus_market_brier": 0.07284736704190192,
+          "value_trades": 46,
+          "value_mean_pnl_per_trade": -0.06418478260869566
+        }
+      ]
+    },
+    "300": {
+      "usable_windows": 4221,
+      "train_windows": 2954,
+      "test_windows": 1266,
+      "test_period_utc": [
+        "2026-11-22T12:00:00+00:00",
+        "2026-12-06T00:00:00+00:00"
+      ],
+      "up_rate_train": 0.468178740690589,
+      "up_rate_test": 0.4786729857819905,
+      "median_spread": 0.010000000000000009,
+      "market_mid": {
+        "n": 1266,
+        "brier": 0.12952968996840442,
+        "log_loss": 0.39809356451505074,
+        "accuracy": 0.811216429699842,
+        "ece": 0.028386255924170628,
+        "calibration": [
+          {
+            "bin": "0.0-0.1",
+            "n": 282,
+            "mean_prob": 0.03921631205673759,
+            "observed_up": 0.0425531914893617
+          },
+          {
+            "bin": "0.1-0.2",
+            "n": 130,
+            "mean_prob": 0.1466923076923077,
+            "observed_up": 0.18461538461538463
+          },
+          {
+            "bin": "0.2-0.3",
+            "n": 115,
+            "mean_prob": 0.2454347826086957,
+            "observed_up": 0.20869565217391303
+          },
+          {
+            "bin": "0.3-0.4",
+            "n": 83,
+            "mean_prob": 0.35150602409638554,
+            "observed_up": 0.42168674698795183
+          },
+          {
+            "bin": "0.4-0.5",
+            "n": 77,
+            "mean_prob": 0.4521428571428571,
+            "observed_up": 0.4935064935064935
+          },
+          {
+            "bin": "0.5-0.6",
+            "n": 81,
+            "mean_prob": 0.5511728395061728,
+            "observed_up": 0.6172839506172839
+          },
+          {
+            "bin": "0.6-0.7",
+            "n": 75,
+            "mean_prob": 0.6466,
+            "observed_up": 0.68
+          },
+          {
+            "bin": "0.7-0.8",
+            "n": 88,
+            "mean_prob": 0.7547727272727273,
+            "observed_up": 0.75
+          },
+          {
+            "bin": "0.8-0.9",
+            "n": 115,
+            "mean_prob": 0.8510869565217392,
+            "observed_up": 0.8
+          },
+          {
+            "bin": "0.9-1.0",
+            "n": 220,
+            "mean_prob": 0.9605636363636364,
+            "observed_up": 0.9727272727272728
+          }
+        ]
+      },
+      "spot_model": {
+        "n": 1266,
+        "brier": 0.13281410550213463,
+        "log_loss": 0.41505430193945103,
+        "accuracy": 0.8048973143759873,
+        "ece": 0.04021270424726996,
+        "calibration": [
+          {
+            "bin": "0.0-0.1",
+            "n": 336,
+            "mean_prob": 0.02923122585262367,
+            "observed_up": 0.050595238095238096
+          },
+          {
+            "bin": "0.1-0.2",
+            "n": 129,
+            "mean_prob": 0.14731039290661815,
+            "observed_up": 0.26356589147286824
+          },
+          {
+            "bin": "0.2-0.3",
+            "n": 92,
+            "mean_prob": 0.25083494559158315,
+            "observed_up": 0.2608695652173913
+          },
+          {
+            "bin": "0.3-0.4",
+            "n": 75,
+            "mean_prob": 0.34498137432961895,
+            "observed_up": 0.38666666666666666
+          },
+          {
+            "bin": "0.4-0.5",
+            "n": 77,
+            "mean_prob": 0.44821830675221597,
+            "observed_up": 0.5714285714285714
+          },
+          {
+            "bin": "0.5-0.6",
+            "n": 75,
+            "mean_prob": 0.5559834406798196,
+            "observed_up": 0.5733333333333334
+          },
+          {
+            "bin": "0.6-0.7",
+            "n": 72,
+            "mean_prob": 0.6491437466888169,
+            "observed_up": 0.75
+          },
+          {
+            "bin": "0.7-0.8",
+            "n": 82,
+            "mean_prob": 0.7509611383029495,
+            "observed_up": 0.7439024390243902
+          },
+          {
+            "bin": "0.8-0.9",
+            "n": 101,
+            "mean_prob": 0.8506422871123795,
+            "observed_up": 0.8118811881188119
+          },
+          {
+            "bin": "0.9-1.0",
+            "n": 227,
+            "mean_prob": 0.9697826753785721,
+            "observed_up": 0.960352422907489
+          }
+        ]
+      },
+      "spot_plus_market_model": {
+        "n": 1266,
+        "brier": 0.1316789660928665,
+        "log_loss": 0.40476363913918495,
+        "accuracy": 0.8048973143759873,
+        "ece": 0.0398108897495657,
+        "calibration": [
+          {
+            "bin": "0.0-0.1",
+            "n": 309,
+            "mean_prob": 0.03679012837153794,
+            "observed_up": 0.032362459546925564
+          },
+          {
+            "bin": "0.1-0.2",
+            "n": 157,
+            "mean_prob": 0.1478094958506686,
+            "observed_up": 0.22929936305732485
+          },
+          {
+            "bin": "0.2-0.3",
+            "n": 96,
+            "mean_prob": 0.2451290740390976,
+            "observed_up": 0.3125
+          },
+          {
+            "bin": "0.3-0.4",
+            "n": 84,
+            "mean_prob": 0.3521919280697118,
+            "observed_up": 0.4642857142857143
+          },
+          {
+            "bin": "0.4-0.5",
+            "n": 75,
+            "mean_prob": 0.4525653059893105,
+            "observed_up": 0.52
+          },
+          {
+            "bin": "0.5-0.6",
+            "n": 73,
+            "mean_prob": 0.549312047078277,
+            "observed_up": 0.5753424657534246
+          },
+          {
+            "bin": "0.6-0.7",
+            "n": 69,
+            "mean_prob": 0.6465680383877939,
+            "observed_up": 0.7246376811594203
+          },
+          {
+            "bin": "0.7-0.8",
+            "n": 92,
+            "mean_prob": 0.7522895790288663,
+            "observed_up": 0.7608695652173914
+          },
+          {
+            "bin": "0.8-0.9",
+            "n": 91,
+            "mean_prob": 0.850117971788562,
+            "observed_up": 0.8131868131868132
+          },
+          {
+            "bin": "0.9-1.0",
+            "n": 220,
+            "mean_prob": 0.964271279350564,
+            "observed_up": 0.9818181818181818
+          }
+        ]
+      },
+      "distance_z_baseline": {
+        "n": 1266,
+        "brier": 0.13451630845346596,
+        "log_loss": 0.4477406935267037,
+        "accuracy": 0.8127962085308057,
+        "ece": 0.053194511674484926,
+        "calibration": [
+          {
+            "bin": "0.0-0.1",
+            "n": 381,
+            "mean_prob": 0.02722971803234473,
+            "observed_up": 0.07874015748031496
+          },
+          {
+            "bin": "0.1-0.2",
+            "n": 104,
+            "mean_prob": 0.14672854435466293,
+            "observed_up": 0.17307692307692307
+          },
+          {
+            "bin": "0.2-0.3",
+            "n": 82,
+            "mean_prob": 0.24280143433598958,
+            "observed_up": 0.2926829268292683
+          },
+          {
+            "bin": "0.3-0.4",
+            "n": 65,
+            "mean_prob": 0.3488547984985119,
+            "observed_up": 0.47692307692307695
+          },
+          {
+            "bin": "0.4-0.5",
+            "n": 47,
+            "mean_prob": 0.461513177943948,
+            "observed_up": 0.5319148936170213
+          },
+          {
+            "bin": "0.5-0.6",
+            "n": 69,
+            "mean_prob": 0.5411877720824004,
+            "observed_up": 0.5942028985507246
+          },
+          {
+            "bin": "0.6-0.7",
+            "n": 55,
+            "mean_prob": 0.643765062933051,
+            "observed_up": 0.6363636363636364
+          },
+          {
+            "bin": "0.7-0.8",
+            "n": 54,
+            "mean_prob": 0.7486951843131564,
+            "observed_up": 0.7592592592592593
+          },
+          {
+            "bin": "0.8-0.9",
+            "n": 109,
+            "mean_prob": 0.8505626415594935,
+            "observed_up": 0.7798165137614679
+          },
+          {
+            "bin": "0.9-1.0",
+            "n": 300,
+            "mean_prob": 0.9763601055990656,
+            "observed_up": 0.92
+          }
+        ]
+      },
+      "climatology": {
+        "n": 1266,
+        "brier": 0.24965528764458317,
+        "log_loss": 0.6924581943412831,
+        "accuracy": 0.5213270142180095,
+        "ece": 0.01049424509140151,
+        "calibration": [
+          {
+            "bin": "0.4-0.5",
+            "n": 1266,
+            "mean_prob": 0.468178740690589,
+            "observed_up": 0.4786729857819905
+          }
+        ]
+      },
+      "spot_minus_market_brier": {
+        "n": 1266,
+        "mean": 0.0032844155337302134,
+        "ci95": [
+          0.00011622634070832926,
+          0.00655015524922387
+        ]
+      },
+      "spot_plus_market_minus_market_brier": {
+        "n": 1266,
+        "mean": 0.002149276124462083,
+        "ci95": [
+          -0.00027230907038976773,
+          0.004662695350082239
+        ]
+      },
+      "trading_spot_model": {
+        "value_slip0": {
+          "opportunities": 1266,
+          "trades": 537,
+          "skips": 729,
+          "skip_reasons": {
+            "edge_below_min": 662,
+            "coinflip": 67
+          },
+          "win_rate": 0.5810055865921788,
+          "mean_expected_edge": 0.0771322974599814,
+          "mean_pnl_per_trade": 0.0014901303538175069,
+          "total_pnl_per_share": 0.8002000000000011,
+          "max_drawdown_shares": 11.179800000000006,
+          "mean_pnl_ci95": [
+            -0.028772071694599624,
+            0.03463722532588453
+          ],
+          "p_mean_pnl_le_0": 0.4505
+        },
+        "value_slip0.01": {
+          "opportunities": 1266,
+          "trades": 443,
+          "skips": 823,
+          "skip_reasons": {
+            "edge_below_min": 756,
+            "coinflip": 67
+          },
+          "win_rate": 0.5778781038374717,
+          "mean_expected_edge": 0.07626413026932984,
+          "mean_pnl_per_trade": -0.009237471783295714,
+          "total_pnl_per_share": -4.092200000000001,
+          "max_drawdown_shares": 12.029200000000005,
+          "mean_pnl_ci95": [
+            -0.047013978555304745,
+            0.025651399548532725
+          ],
+          "p_mean_pnl_le_0": 0.694
+        },
+        "fade_slip0": {
+          "opportunities": 1266,
+          "trades": 168,
+          "skips": 1098,
+          "skip_reasons": {
+            "edge_below_min": 855,
+            "odds_not_stretched": 242,
+            "coinflip": 1
+          },
+          "win_rate": 0.1488095238095238,
+          "mean_expected_edge": 0.06959094531328396,
+          "mean_pnl_per_trade": -0.013533333333333333,
+          "total_pnl_per_share": -2.2736,
+          "max_drawdown_shares": 6.651199999999999,
+          "mean_pnl_ci95": [
+            -0.06592669642857141,
+            0.04328721726190475
+          ],
+          "p_mean_pnl_le_0": 0.7025
+        },
+        "fade_slip0.01": {
+          "opportunities": 1266,
+          "trades": 136,
+          "skips": 1130,
+          "skip_reasons": {
+            "edge_below_min": 887,
+            "odds_not_stretched": 242,
+            "coinflip": 1
+          },
+          "win_rate": 0.16911764705882354,
+          "mean_expected_edge": 0.06723309138007254,
+          "mean_pnl_per_trade": -0.010122794117647063,
+          "total_pnl_per_share": -1.3767000000000005,
+          "max_drawdown_shares": 6.1145,
+          "mean_pnl_ci95": [
+            -0.06994939338235295,
+            0.05472681985294116
+          ],
+          "p_mean_pnl_le_0": 0.6235
+        }
+      },
+      "trading_spot_plus_market_model": {
+        "value_slip0": {
+          "opportunities": 1266,
+          "trades": 293,
+          "skips": 973,
+          "skip_reasons": {
+            "edge_below_min": 896,
+            "coinflip": 77
+          },
+          "win_rate": 0.5699658703071673,
+          "mean_expected_edge": 0.06166064206547008,
+          "mean_pnl_per_trade": -0.010763822525597272,
+          "total_pnl_per_share": -3.1538000000000004,
+          "max_drawdown_shares": 12.329200000000004,
+          "mean_pnl_ci95": [
+            -0.05826414675767918,
+            0.03726962457337883
+          ],
+          "p_mean_pnl_le_0": 0.654
+        },
+        "value_slip0.01": {
+          "opportunities": 1266,
+          "trades": 230,
+          "skips": 1036,
+          "skip_reasons": {
+            "edge_below_min": 959,
+            "coinflip": 77
+          },
+          "win_rate": 0.5608695652173913,
+          "mean_expected_edge": 0.059187420090579146,
+          "mean_pnl_per_trade": -0.02985434782608697,
+          "total_pnl_per_share": -6.866500000000003,
+          "max_drawdown_shares": 12.989700000000003,
+          "mean_pnl_ci95": [
+            -0.08669976086956523,
+            0.02935020652173904
+          ],
+          "p_mean_pnl_le_0": 0.8475
+        },
+        "fade_slip0": {
+          "opportunities": 1266,
+          "trades": 80,
+          "skips": 1186,
+          "skip_reasons": {
+            "edge_below_min": 943,
+            "odds_not_stretched": 242,
+            "coinflip": 1
+          },
+          "win_rate": 0.2625,
+          "mean_expected_edge": 0.05501227087167301,
+          "mean_pnl_per_trade": 0.03763625,
+          "total_pnl_per_share": 3.0109000000000004,
+          "max_drawdown_shares": 3.5757,
+          "mean_pnl_ci95": [
+            -0.05541096875,
+            0.1358075625
+          ],
+          "p_mean_pnl_le_0": 0.245
+        },
+        "fade_slip0.01": {
+          "opportunities": 1266,
+          "trades": 62,
+          "skips": 1204,
+          "skip_reasons": {
+            "edge_below_min": 961,
+            "odds_not_stretched": 242,
+            "coinflip": 1
+          },
+          "win_rate": 0.2903225806451613,
+          "mean_expected_edge": 0.05064555480178622,
+          "mean_pnl_per_trade": 0.0467258064516129,
+          "total_pnl_per_share": 2.897,
+          "max_drawdown_shares": 2.9257000000000004,
+          "mean_pnl_ci95": [
+            -0.06562334677419357,
+            0.1593195161290321
+          ],
+          "p_mean_pnl_le_0": 0.221
+        }
+      },
+      "holdout_thirds": [
+        {
+          "period": [
+            "2026-11-22T12:00:00+00:00",
+            "2026-11-27T00:15:00+00:00"
+          ],
+          "windows": 422,
+          "market_brier": 0.12772397630331753,
+          "spot_brier": 0.12750221449643515,
+          "spot_plus_market_brier": 0.1278886336225942
+        },
+        {
+          "period": [
+            "2026-11-27T00:30:00+00:00",
+            "2026-12-01T11:15:00+00:00"
+          ],
+          "windows": 422,
+          "market_brier": 0.14067412618483413,
+          "spot_brier": 0.1467788341875686,
+          "spot_plus_market_brier": 0.1459752362416675
+        },
+        {
+          "period": [
+            "2026-12-01T11:30:00+00:00",
+            "2026-12-05T23:45:00+00:00"
+          ],
+          "windows": 422,
+          "market_brier": 0.12019096741706163,
+          "spot_brier": 0.12416126782240014,
+          "spot_plus_market_brier": 0.12117302841433783
+        }
+      ],
+      "walk_forward": [
+        {
+          "period": [
+            "2026-11-06T01:30:00+00:00",
+            "2026-11-13T12:30:00+00:00"
+          ],
+          "windows": 702,
+          "market_brier": 0.12147144337606838,
+          "spot_brier": 0.1283848884013944,
+          "spot_plus_market_brier": 0.12270999829251028,
+          "value_trades": 158,
+          "value_mean_pnl_per_trade": -0.000517088607594936
+        },
+        {
+          "period": [
+            "2026-11-13T13:00:00+00:00",
+            "2026-11-21T00:00:00+00:00"
+          ],
+          "windows": 702,
+          "market_brier": 0.12239770334757837,
+          "spot_brier": 0.12509969558099468,
+          "spot_plus_market_brier": 0.12397997995200648,
+          "value_trades": 122,
+          "value_mean_pnl_per_trade": 0.004528688524590169
+        },
+        {
+          "period": [
+            "2026-11-21T00:30:00+00:00",
+            "2026-11-28T12:00:00+00:00"
+          ],
+          "windows": 702,
+          "market_brier": 0.13224864743589743,
+          "spot_brier": 0.13373412246170388,
+          "spot_plus_market_brier": 0.13316532890325694,
+          "value_trades": 96,
+          "value_mean_pnl_per_trade": -0.011344791666666675
+        },
+        {
+          "period": [
+            "2026-11-28T12:30:00+00:00",
+            "2026-12-05T23:45:00+00:00"
+          ],
+          "windows": 704,
+          "market_brier": 0.12744850532670454,
+          "spot_brier": 0.13087612767570236,
+          "spot_plus_market_brier": 0.1287440793014219,
+          "value_trades": 127,
+          "value_mean_pnl_per_trade": -0.044385039370078753
+        }
+      ]
+    },
+    "600": {
+      "usable_windows": 4221,
+      "train_windows": 2954,
+      "test_windows": 1266,
+      "test_period_utc": [
+        "2026-11-22T12:00:00+00:00",
+        "2026-12-06T00:00:00+00:00"
+      ],
+      "up_rate_train": 0.468178740690589,
+      "up_rate_test": 0.4786729857819905,
+      "median_spread": 0.010000000000000009,
+      "market_mid": {
+        "n": 1266,
+        "brier": 0.19897981773301737,
+        "log_loss": 0.5801100660451505,
+        "accuracy": 0.6958925750394944,
+        "ece": 0.028955371248025285,
+        "calibration": [
+          {
+            "bin": "0.0-0.1",
+            "n": 46,
+            "mean_prob": 0.06460869565217392,
+            "observed_up": 0.021739130434782608
+          },
+          {
+            "bin": "0.1-0.2",
+            "n": 126,
+            "mean_prob": 0.15269841269841272,
+            "observed_up": 0.16666666666666666
+          },
+          {
+            "bin": "0.2-0.3",
+            "n": 148,
+            "mean_prob": 0.2518918918918919,
+            "observed_up": 0.23648648648648649
+          },
+          {
+            "bin": "0.3-0.4",
+            "n": 164,
+            "mean_prob": 0.34865853658536583,
+            "observed_up": 0.3902439024390244
+          },
+          {
+            "bin": "0.4-0.5",
+            "n": 159,
+            "mean_prob": 0.4493396226415094,
+            "observed_up": 0.39622641509433965
+          },
+          {
+            "bin": "0.5-0.6",
+            "n": 178,
+            "mean_prob": 0.5480898876404494,
+            "observed_up": 0.5561797752808989
+          },
+          {
+            "bin": "0.6-0.7",
+            "n": 160,
+            "mean_prob": 0.6494375,
+            "observed_up": 0.63125
+          },
+          {
+            "bin": "0.7-0.8",
+            "n": 143,
+            "mean_prob": 0.7562587412587414,
+            "observed_up": 0.7412587412587412
+          },
+          {
+            "bin": "0.8-0.9",
+            "n": 102,
+            "mean_prob": 0.8476470588235293,
+            "observed_up": 0.7647058823529411
+          },
+          {
+            "bin": "0.9-1.0",
+            "n": 40,
+            "mean_prob": 0.9393625,
+            "observed_up": 0.95
+          }
+        ]
+      },
+      "spot_model": {
+        "n": 1266,
+        "brier": 0.2042935490607766,
+        "log_loss": 0.6108001705534368,
+        "accuracy": 0.6816745655608215,
+        "ece": 0.04222853831466816,
+        "calibration": [
+          {
+            "bin": "0.0-0.1",
+            "n": 110,
+            "mean_prob": 0.04348724372890781,
+            "observed_up": 0.12727272727272726
+          },
+          {
+            "bin": "0.1-0.2",
+            "n": 128,
+            "mean_prob": 0.15617367391577203,
+            "observed_up": 0.171875
+          },
+          {
+            "bin": "0.2-0.3",
+            "n": 148,
+            "mean_prob": 0.25272905378180627,
+            "observed_up": 0.3108108108108108
+          },
+          {
+            "bin": "0.3-0.4",
+            "n": 144,
+            "mean_prob": 0.3530988032139009,
+            "observed_up": 0.3888888888888889
+          },
+          {
+            "bin": "0.4-0.5",
+            "n": 161,
+            "mean_prob": 0.4511183439312344,
+            "observed_up": 0.4906832298136646
+          },
+          {
+            "bin": "0.5-0.6",
+            "n": 167,
+            "mean_prob": 0.548716535999079,
+            "observed_up": 0.5329341317365269
+          },
+          {
+            "bin": "0.6-0.7",
+            "n": 142,
+            "mean_prob": 0.6537066176277215,
+            "observed_up": 0.676056338028169
+          },
+          {
+            "bin": "0.7-0.8",
+            "n": 114,
+            "mean_prob": 0.7438588096257703,
+            "observed_up": 0.6929824561403509
+          },
+          {
+            "bin": "0.8-0.9",
+            "n": 85,
+            "mean_prob": 0.843927954078937,
+            "observed_up": 0.8
+          },
+          {
+            "bin": "0.9-1.0",
+            "n": 67,
+            "mean_prob": 0.951824408514167,
+            "observed_up": 0.8507462686567164
+          }
+        ]
+      },
+      "spot_plus_market_model": {
+        "n": 1266,
+        "brier": 0.20335867446512892,
+        "log_loss": 0.5936868282854271,
+        "accuracy": 0.6793048973143759,
+        "ece": 0.03179336060394582,
+        "calibration": [
+          {
+            "bin": "0.0-0.1",
+            "n": 74,
+            "mean_prob": 0.06231946865165195,
+            "observed_up": 0.10810810810810811
+          },
+          {
+            "bin": "0.1-0.2",
+            "n": 148,
+            "mean_prob": 0.14937267598470916,
+            "observed_up": 0.16891891891891891
+          },
+          {
+            "bin": "0.2-0.3",
+            "n": 160,
+            "mean_prob": 0.2515214537660633,
+            "observed_up": 0.3
+          },
+          {
+            "bin": "0.3-0.4",
+            "n": 160,
+            "mean_prob": 0.3460983375135497,
+            "observed_up": 0.4125
+          },
+          {
+            "bin": "0.4-0.5",
+            "n": 168,
+            "mean_prob": 0.45101459300193847,
+            "observed_up": 0.48214285714285715
+          },
+          {
+            "bin": "0.5-0.6",
+            "n": 170,
+            "mean_prob": 0.5501319400935438,
+            "observed_up": 0.5411764705882353
+          },
+          {
+            "bin": "0.6-0.7",
+            "n": 135,
+            "mean_prob": 0.6497092711532199,
+            "observed_up": 0.6518518518518519
+          },
+          {
+            "bin": "0.7-0.8",
+            "n": 139,
+            "mean_prob": 0.7503410762919045,
+            "observed_up": 0.762589928057554
+          },
+          {
+            "bin": "0.8-0.9",
+            "n": 71,
+            "mean_prob": 0.8402155989894899,
+            "observed_up": 0.7464788732394366
+          },
+          {
+            "bin": "0.9-1.0",
+            "n": 41,
+            "mean_prob": 0.9466040647385002,
+            "observed_up": 0.9512195121951219
+          }
+        ]
+      },
+      "distance_z_baseline": {
+        "n": 1266,
+        "brier": 0.20799545601724514,
+        "log_loss": 0.6237431422761202,
+        "accuracy": 0.6943127962085308,
+        "ece": 0.062340236044217595,
+        "calibration": [
+          {
+            "bin": "0.0-0.1",
+            "n": 131,
+            "mean_prob": 0.04268052986282511,
+            "observed_up": 0.13740458015267176
+          },
+          {
+            "bin": "0.1-0.2",
+            "n": 124,
+            "mean_prob": 0.15115297528413496,
+            "observed_up": 0.22580645161290322
+          },
+          {
+            "bin": "0.2-0.3",
+            "n": 142,
+            "mean_prob": 0.24705537044299206,
+            "observed_up": 0.2887323943661972
+          },
+          {
+            "bin": "0.3-0.4",
+            "n": 132,
+            "mean_prob": 0.34707772806819315,
+            "observed_up": 0.36363636363636365
+          },
+          {
+            "bin": "0.4-0.5",
+            "n": 110,
+            "mean_prob": 0.4452890635149267,
+            "observed_up": 0.43636363636363634
+          },
+          {
+            "bin": "0.5-0.6",
+            "n": 133,
+            "mean_prob": 0.5477856704227382,
+            "observed_up": 0.556390977443609
+          },
+          {
+            "bin": "0.6-0.7",
+            "n": 124,
+            "mean_prob": 0.646132756505589,
+            "observed_up": 0.6290322580645161
+          },
+          {
+            "bin": "0.7-0.8",
+            "n": 127,
+            "mean_prob": 0.7525317561942096,
+            "observed_up": 0.5984251968503937
+          },
+          {
+            "bin": "0.8-0.9",
+            "n": 113,
+            "mean_prob": 0.8515649766898868,
+            "observed_up": 0.7699115044247787
+          },
+          {
+            "bin": "0.9-1.0",
+            "n": 130,
+            "mean_prob": 0.9546756912108926,
+            "observed_up": 0.8307692307692308
+          }
+        ]
+      },
+      "climatology": {
+        "n": 1266,
+        "brier": 0.24965528764458317,
+        "log_loss": 0.6924581943412831,
+        "accuracy": 0.5213270142180095,
+        "ece": 0.01049424509140151,
+        "calibration": [
+          {
+            "bin": "0.4-0.5",
+            "n": 1266,
+            "mean_prob": 0.468178740690589,
+            "observed_up": 0.4786729857819905
+          }
+        ]
+      },
+      "spot_minus_market_brier": {
+        "n": 1266,
+        "mean": 0.005313731327759215,
+        "ci95": [
+          0.00155437679674437,
+          0.009199573824329906
+        ]
+      },
+      "spot_plus_market_minus_market_brier": {
+        "n": 1266,
+        "mean": 0.004378856732111561,
+        "ci95": [
+          0.0012228206017650873,
+          0.007425000990337779
+        ]
+      },
+      "trading_spot_model": {
+        "value_slip0": {
+          "opportunities": 1266,
+          "trades": 522,
+          "skips": 744,
+          "skip_reasons": {
+            "edge_below_min": 576,
+            "coinflip": 168
+          },
+          "win_rate": 0.5689655172413793,
+          "mean_expected_edge": 0.0837481451187365,
+          "mean_pnl_per_trade": -0.009399999999999997,
+          "total_pnl_per_share": -4.906799999999999,
+          "max_drawdown_shares": 13.0027,
+          "mean_pnl_ci95": [
+            -0.04556558429118774,
+            0.02928743295019156
+          ],
+          "p_mean_pnl_le_0": 0.6645
+        },
+        "value_slip0.01": {
+          "opportunities": 1266,
+          "trades": 444,
+          "skips": 822,
+          "skip_reasons": {
+            "edge_below_min": 654,
+            "coinflip": 168
+          },
+          "win_rate": 0.5833333333333334,
+          "mean_expected_edge": 0.08252655998093103,
+          "mean_pnl_per_trade": -0.015572747747747752,
+          "total_pnl_per_share": -6.914300000000002,
+          "max_drawdown_shares": 10.941399999999998,
+          "mean_pnl_ci95": [
+            -0.05422563063063063,
+            0.022743265765765765
+          ],
+          "p_mean_pnl_le_0": 0.784
+        },
+        "fade_slip0": {
+          "opportunities": 1266,
+          "trades": 148,
+          "skips": 1118,
+          "skip_reasons": {
+            "edge_below_min": 621,
+            "odds_not_stretched": 495,
+            "coinflip": 2
+          },
+          "win_rate": 0.20270270270270271,
+          "mean_expected_edge": 0.06784486456895883,
+          "mean_pnl_per_trade": -0.02254797297297297,
+          "total_pnl_per_share": -3.3370999999999995,
+          "max_drawdown_shares": 6.929500000000001,
+          "mean_pnl_ci95": [
+            -0.08416307432432434,
+            0.04474822635135133
+          ],
+          "p_mean_pnl_le_0": 0.7695
+        },
+        "fade_slip0.01": {
+          "opportunities": 1266,
+          "trades": 117,
+          "skips": 1149,
+          "skip_reasons": {
+            "edge_below_min": 652,
+            "odds_not_stretched": 495,
+            "coinflip": 2
+          },
+          "win_rate": 0.21367521367521367,
+          "mean_expected_edge": 0.06599065030161444,
+          "mean_pnl_per_trade": -0.013588034188034188,
+          "total_pnl_per_share": -1.5897999999999999,
+          "max_drawdown_shares": 4.6792,
+          "mean_pnl_ci95": [
+            -0.08498728632478629,
+            0.0602783119658119
+          ],
+          "p_mean_pnl_le_0": 0.6495
+        }
+      },
+      "trading_spot_plus_market_model": {
+        "value_slip0": {
+          "opportunities": 1266,
+          "trades": 263,
+          "skips": 1003,
+          "skip_reasons": {
+            "edge_below_min": 835,
+            "coinflip": 168
+          },
+          "win_rate": 0.5285171102661597,
+          "mean_expected_edge": 0.07772303712589579,
+          "mean_pnl_per_trade": -0.018534600760456266,
+          "total_pnl_per_share": -4.874599999999998,
+          "max_drawdown_shares": 7.4278999999999975,
+          "mean_pnl_ci95": [
+            -0.07597761406844107,
+            0.03721177756653983
+          ],
+          "p_mean_pnl_le_0": 0.75
+        },
+        "value_slip0.01": {
+          "opportunities": 1266,
+          "trades": 192,
+          "skips": 1074,
+          "skip_reasons": {
+            "edge_below_min": 906,
+            "coinflip": 168
+          },
+          "win_rate": 0.5677083333333334,
+          "mean_expected_edge": 0.08363844437560543,
+          "mean_pnl_per_trade": -0.000583854166666673,
+          "total_pnl_per_share": -0.1121000000000012,
+          "max_drawdown_shares": 7.6746000000000025,
+          "mean_pnl_ci95": [
+            -0.069562890625,
+            0.06059389322916663
+          ],
+          "p_mean_pnl_le_0": 0.5255
+        },
+        "fade_slip0": {
+          "opportunities": 1266,
+          "trades": 75,
+          "skips": 1191,
+          "skip_reasons": {
+            "edge_below_min": 695,
+            "odds_not_stretched": 495,
+            "coinflip": 1
+          },
+          "win_rate": 0.28,
+          "mean_expected_edge": 0.07678600901951156,
+          "mean_pnl_per_trade": 0.03202133333333334,
+          "total_pnl_per_share": 2.4016,
+          "max_drawdown_shares": 3.648600000000001,
+          "mean_pnl_ci95": [
+            -0.06646276666666669,
+            0.1379403666666665
+          ],
+          "p_mean_pnl_le_0": 0.2725
+        },
+        "fade_slip0.01": {
+          "opportunities": 1266,
+          "trades": 51,
+          "skips": 1215,
+          "skip_reasons": {
+            "edge_below_min": 719,
+            "odds_not_stretched": 495,
+            "coinflip": 1
+          },
+          "win_rate": 0.27450980392156865,
+          "mean_expected_edge": 0.08571342249497702,
+          "mean_pnl_per_trade": 0.022572549019607847,
+          "total_pnl_per_share": 1.1512000000000002,
+          "max_drawdown_shares": 4.0161,
+          "mean_pnl_ci95": [
+            -0.08685196078431372,
+            0.1507563725490195
+          ],
+          "p_mean_pnl_le_0": 0.3575
+        }
+      },
+      "holdout_thirds": [
+        {
+          "period": [
+            "2026-11-22T12:00:00+00:00",
+            "2026-11-27T00:15:00+00:00"
+          ],
+          "windows": 422,
+          "market_brier": 0.2127181563981043,
+          "spot_brier": 0.21495844478639112,
+          "spot_plus_market_brier": 0.2131006097486876
+        },
+        {
+          "period": [
+            "2026-11-27T00:30:00+00:00",
+            "2026-12-01T11:15:00+00:00"
+          ],
+          "windows": 422,
+          "market_brier": 0.19526320260663507,
+          "spot_brier": 0.19950411288325498,
+          "spot_plus_market_brier": 0.1983419817242681
+        },
+        {
+          "period": [
+            "2026-12-01T11:30:00+00:00",
+            "2026-12-05T23:45:00+00:00"
+          ],
+          "windows": 422,
+          "market_brier": 0.1889580941943128,
+          "spot_brier": 0.1984180895126837,
+          "spot_plus_market_brier": 0.19863343192243108
+        }
+      ],
+      "walk_forward": [
+        {
+          "period": [
+            "2026-11-06T01:30:00+00:00",
+            "2026-11-13T12:30:00+00:00"
+          ],
+          "windows": 702,
+          "market_brier": 0.1811530722934473,
+          "spot_brier": 0.18897857417173544,
+          "spot_plus_market_brier": 0.18366632116445178,
+          "value_trades": 148,
+          "value_mean_pnl_per_trade": -0.030560810810810815
+        },
+        {
+          "period": [
+            "2026-11-13T13:00:00+00:00",
+            "2026-11-21T00:00:00+00:00"
+          ],
+          "windows": 702,
+          "market_brier": 0.19213632158119662,
+          "spot_brier": 0.19312826576302397,
+          "spot_plus_market_brier": 0.1927318365047149,
+          "value_trades": 122,
+          "value_mean_pnl_per_trade": 0.0386
+        },
+        {
+          "period": [
+            "2026-11-21T00:30:00+00:00",
+            "2026-11-28T12:00:00+00:00"
+          ],
+          "windows": 702,
+          "market_brier": 0.20499969586894587,
+          "spot_brier": 0.20885155656199494,
+          "spot_plus_market_brier": 0.20724062366225962,
+          "value_trades": 76,
+          "value_mean_pnl_per_trade": -0.05470526315789474
+        },
+        {
+          "period": [
+            "2026-11-28T12:30:00+00:00",
+            "2026-12-05T23:45:00+00:00"
+          ],
+          "windows": 704,
+          "market_brier": 0.19313372904829543,
+          "spot_brier": 0.19731629818828342,
+          "spot_plus_market_brier": 0.1970269906043506,
+          "value_trades": 126,
+          "value_mean_pnl_per_trade": -0.02482142857142858
+        }
+      ]
+    }
+  },
+  "verdicts": {
+    "60": {
+      "passed": false,
+      "reasons": [
+        "spot model Brier is not significantly better than the market mid",
+        "spot+market model Brier is not significantly better than the market mid",
+        "no strategy has net PnL/trade with a 95% interval above zero on at least 100 trades",
+        "net value-strategy PnL is not positive in at least two-thirds of walk-forward folds"
+      ]
+    },
+    "120": {
+      "passed": false,
+      "reasons": [
+        "spot model Brier is not significantly better than the market mid",
+        "spot+market model Brier is not significantly better than the market mid",
+        "no strategy has net PnL/trade with a 95% interval above zero on at least 100 trades",
+        "net value-strategy PnL is not positive in at least two-thirds of walk-forward folds"
+      ]
+    },
+    "300": {
+      "passed": false,
+      "reasons": [
+        "spot model Brier is not significantly better than the market mid",
+        "spot+market model Brier is not significantly better than the market mid",
+        "no strategy has net PnL/trade with a 95% interval above zero on at least 100 trades",
+        "net value-strategy PnL is not positive in at least two-thirds of walk-forward folds"
+      ]
+    },
+    "600": {
+      "passed": false,
+      "reasons": [
+        "spot model Brier is not significantly better than the market mid",
+        "spot+market model Brier is not significantly better than the market mid",
+        "no strategy has net PnL/trade with a 95% interval above zero on at least 100 trades",
+        "net value-strategy PnL is not positive in at least two-thirds of walk-forward folds"
+      ]
+    }
+  }
+}

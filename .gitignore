@@ -1,0 +1,14 @@
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+.DS_Store
+.env
+.streamlit/secrets.toml
+logs/
+*.log
+data/kalshi_backfill_cache.jsonl
+legacy_polymarket/*.sqlite3
+legacy_polymarket/*.jsonl
